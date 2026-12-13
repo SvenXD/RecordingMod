@@ -1,13 +1,35 @@
 package com.lagios.recordingmod.client.utils;
 
 public class TickStatus {
-    private static boolean isTickActive = true;
+    private static int value = 0;
+    private static boolean saveRequested;
+    private static boolean restoreRequested;
 
-    public static boolean getTickStatus(){
-        return isTickActive;
+    public static void requestSave() {
+        saveRequested = true;
     }
 
-    public static void toggleTick(){
-        isTickActive = !isTickActive;
+    public static boolean consumeSaveRequest() {
+        boolean requested = saveRequested;
+        saveRequested = false;
+        return requested;
+    }
+
+    public static int get() {
+        return value;
+    }
+
+    public static void set(int v) {
+        value = v;
+    }
+
+    public static void requestRestore() {
+        restoreRequested = true;
+    }
+
+    public static boolean consumeRestoreRequest() {
+        boolean requested = restoreRequested;
+        restoreRequested = false;
+        return requested;
     }
 }

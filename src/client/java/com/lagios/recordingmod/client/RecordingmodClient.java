@@ -1,8 +1,9 @@
 package com.lagios.recordingmod.client;
 
+import org.lwjgl.glfw.GLFW;
+
 import com.lagios.recordingmod.client.utils.KeyInputs;
 import com.lagios.recordingmod.client.utils.TickStatus;
-import com.mojang.blaze3d.platform.InputConstants;
 
 import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
@@ -14,15 +15,47 @@ public class RecordingmodClient implements ClientModInitializer {
 
 	public final Category category = Category.register(Identifier.fromNamespaceAndPath("recordingmod", "main"));
 	public final KeyInputs keyboard = new KeyInputs("key.recordingMod", category);
-    private KeyMapping pauseKey;
+    private KeyMapping m_saveState;
+    private KeyMapping m_reload;
 
 	@Override
 	public void onInitializeClient() {
-		pauseKey = keyboard.y();
+		m_saveState = keyboard.y();
+		m_reload = keyboard.p();
+
 	    ClientTickEvents.END_CLIENT_TICK.register(client -> {
-            if (pauseKey.consumeClick()) {
-                TickStatus.toggleTick();
+			var p = client.player;
+
+			if (p == null) {
+				return;
+			}
+
+            if (m_saveState.consumeClick()) {
+                TickStatus.requestSave();
+
+				String dim = p.level().dimension().identifier().toString(); // e.g. "minecraft:overworld"
+				String tpCommand = String.format(
+					"/execute in %s run tp @s %.3f %.3f %.3f %.2f %.2f",
+					dim,
+					p.getX(), p.getY(), p.getZ(),
+					p.getYRot(), p.getXRot()
+				);
+
+				GLFW.glfwSetClipboardString(client.getWindow().handle(), tpCommand);
+
             }
+
+			if(m_reload.consumeClick()){
+
+				String tpCommand = GLFW.glfwGetClipboardString(client.getWindow().handle());
+
+				if(tpCommand != null){
+					client.player.connection.sendCommand(tpCommand.substring(1));
+				}
+				TickStatus.requestRestore();
+			}
+
+
         });
 	}
 }
