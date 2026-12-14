@@ -2,6 +2,7 @@ package com.lagios.recordingmod.client;
 
 import org.lwjgl.glfw.GLFW;
 
+import com.lagios.recordingmod.client.utils.AnimatedTextureState;
 import com.lagios.recordingmod.client.utils.GlintStatus;
 import com.lagios.recordingmod.client.utils.GuiSnapshot;
 import com.lagios.recordingmod.client.utils.GuiState;
@@ -55,6 +56,8 @@ public class RecordingmodClient implements ClientModInitializer {
 				GLFW.glfwSetClipboardString(client.getWindow().handle(), tpCommand);
 				m_GuiSnapshot = ((GuiState) mc.gui).save();
 				glintTime = GlintStatus.now();
+
+				AnimatedTextureState.save();
             }
 
 			if(m_reload.consumeClick()){
@@ -67,6 +70,8 @@ public class RecordingmodClient implements ClientModInitializer {
 				TickStatus.requestRestore();
 				((GuiState) mc.gui).load(m_GuiSnapshot);
 				GlintStatus.load(glintTime);
+
+				AnimatedTextureState.requestRestore();
 			}
         });
 	}
