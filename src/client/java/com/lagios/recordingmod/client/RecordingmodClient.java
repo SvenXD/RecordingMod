@@ -7,6 +7,7 @@ import com.lagios.recordingmod.client.utils.GlintStatus;
 import com.lagios.recordingmod.client.utils.GuiSnapshot;
 import com.lagios.recordingmod.client.utils.GuiState;
 import com.lagios.recordingmod.client.utils.KeyInputs;
+import com.lagios.recordingmod.client.utils.ParticleSnapshot;
 import com.lagios.recordingmod.client.utils.TickStatus;
 
 import net.fabricmc.api.ClientModInitializer;
@@ -36,9 +37,10 @@ public class RecordingmodClient implements ClientModInitializer {
 	    ClientTickEvents.END_CLIENT_TICK.register(client -> {
 			var p = client.player;
 			Minecraft mc = Minecraft.getInstance();
+			var clientLevel = client.level;
 
 
-			if (p == null) {
+			if (p == null || clientLevel == null) {
 				return;
 			}
 
@@ -58,6 +60,7 @@ public class RecordingmodClient implements ClientModInitializer {
 				glintTime = GlintStatus.now();
 
 				AnimatedTextureState.save();
+				ParticleSnapshot.save(mc.particleEngine, clientLevel);
             }
 
 			if(m_reload.consumeClick()){
@@ -72,6 +75,7 @@ public class RecordingmodClient implements ClientModInitializer {
 				GlintStatus.load(glintTime);
 
 				AnimatedTextureState.requestRestore();
+				ParticleSnapshot.restore(mc.particleEngine, clientLevel);
 			}
         });
 	}

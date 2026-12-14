@@ -5,7 +5,10 @@
 	"client": [
 		"GuiMixin",
 		"GlintMixin",
-		"AnimatedTextureMixin"
+		"AnimatedTextureMixin",
+		"ParticleMixin",
+		"ParticleEngineAccessor",
+		"ParticleGroupAccessor"
 	],
 	"injectors": {
 		"defaultRequire": 1
