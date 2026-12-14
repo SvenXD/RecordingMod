@@ -2,12 +2,16 @@ package com.lagios.recordingmod.client;
 
 import org.lwjgl.glfw.GLFW;
 
+import com.lagios.recordingmod.client.utils.GlintStatus;
+import com.lagios.recordingmod.client.utils.GuiSnapshot;
+import com.lagios.recordingmod.client.utils.GuiState;
 import com.lagios.recordingmod.client.utils.KeyInputs;
 import com.lagios.recordingmod.client.utils.TickStatus;
 
 import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.minecraft.client.KeyMapping;
+import net.minecraft.client.Minecraft;
 import net.minecraft.client.KeyMapping.Category;
 import net.minecraft.resources.Identifier;
 
@@ -15,22 +19,29 @@ public class RecordingmodClient implements ClientModInitializer {
 
 	public final Category category = Category.register(Identifier.fromNamespaceAndPath("recordingmod", "main"));
 	public final KeyInputs keyboard = new KeyInputs("key.recordingMod", category);
-    private KeyMapping m_saveState;
+	private KeyMapping m_saveState;
     private KeyMapping m_reload;
+
+	private GuiSnapshot m_GuiSnapshot;
+	private long glintTime = 0;
+
 
 	@Override
 	public void onInitializeClient() {
+
 		m_saveState = keyboard.y();
 		m_reload = keyboard.p();
 
 	    ClientTickEvents.END_CLIENT_TICK.register(client -> {
 			var p = client.player;
+			Minecraft mc = Minecraft.getInstance();
+
 
 			if (p == null) {
 				return;
 			}
 
-            if (m_saveState.consumeClick()) {
+        	if (m_saveState.consumeClick()) {
                 TickStatus.requestSave();
 
 				String dim = p.level().dimension().identifier().toString(); // e.g. "minecraft:overworld"
@@ -42,7 +53,8 @@ public class RecordingmodClient implements ClientModInitializer {
 				);
 
 				GLFW.glfwSetClipboardString(client.getWindow().handle(), tpCommand);
-
+				m_GuiSnapshot = ((GuiState) mc.gui).save();
+				glintTime = GlintStatus.now();
             }
 
 			if(m_reload.consumeClick()){
@@ -53,9 +65,9 @@ public class RecordingmodClient implements ClientModInitializer {
 					client.player.connection.sendCommand(tpCommand.substring(1));
 				}
 				TickStatus.requestRestore();
+				((GuiState) mc.gui).load(m_GuiSnapshot);
+				GlintStatus.load(glintTime);
 			}
-
-
         });
 	}
 }
