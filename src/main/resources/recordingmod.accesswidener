@@ -1,0 +1,6 @@
+accessWidener v2 named
+accessible class net/minecraft/client/gui/components/SubtitleOverlay$Subtitle
+accessible class net/minecraft/client/gui/components/SubtitleOverlay$SoundPlayedAt
+accessible method net/minecraft/client/gui/components/SubtitleOverlay$SoundPlayedAt <init> (Lnet/minecraft/world/phys/Vec3;J)V
+accessible field net/minecraft/client/gui/components/SubtitleOverlay$Subtitle range F
+accessible field net/minecraft/client/gui/components/SubtitleOverlay$Subtitle playedAt Ljava/util/List;

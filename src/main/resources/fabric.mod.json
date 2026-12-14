@@ -23,12 +23,14 @@
 		]
 	},
 	"mixins": [
+		
 		"recordingmod.mixins.json",
 		{
 			"config": "recordingmod.client.mixins.json",
 			"environment": "client"
 		}
 	],
+	"accessWidener": "recordingmod.accesswidener",
 	"depends": {
 		"fabricloader": ">=0.19.2",
 		"minecraft": "~1.21.11",

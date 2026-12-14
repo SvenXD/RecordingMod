@@ -8,7 +8,8 @@
 		"AnimatedTextureMixin",
 		"ParticleMixin",
 		"ParticleEngineAccessor",
-		"ParticleGroupAccessor"
+		"ParticleGroupAccessor",
+		"SubtitleOverlayMixin"
 	],
 	"injectors": {
 		"defaultRequire": 1
