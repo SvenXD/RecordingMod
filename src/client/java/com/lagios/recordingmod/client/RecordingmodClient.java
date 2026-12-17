@@ -1,6 +1,8 @@
 package com.lagios.recordingmod.client;
 
 import org.lwjgl.glfw.GLFW;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 import com.lagios.recordingmod.client.utils.AnimatedTextureState;
 import com.lagios.recordingmod.client.utils.GlintStatus;
@@ -19,13 +21,15 @@ import net.minecraft.client.KeyMapping;
 import net.minecraft.client.KeyMapping.Category;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.screens.inventory.InventoryScreen;
+import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.contents.TranslatableContents;
 import net.minecraft.resources.Identifier;
 
 public class RecordingmodClient implements ClientModInitializer {
 
+	private static final Logger LOGGER = LoggerFactory.getLogger("recordingmod");
 	public final Category category = Category.register(Identifier.fromNamespaceAndPath("recordingmod", "main"));
-	public final KeyInputs keyboard = new KeyInputs("key.recordingMod", category);
+	public final KeyInputs keyboard = new KeyInputs("key.recordingmod", category);
 	private KeyMapping m_saveState;
 	private KeyMapping m_reload;
 
@@ -35,21 +39,23 @@ public class RecordingmodClient implements ClientModInitializer {
 	private boolean shouldUnfreeze = false;
 	private boolean saveArmed = false;
 	private boolean saveQueued = false;
+	
+	private boolean shouldRefreshClient = false;
+	private boolean readyToResume = false;
 
 	@Override
 	public void onInitializeClient() {
 
 		ClientReceiveMessageEvents.ALLOW_GAME.register((message, overlay) -> {
-			if (message.getContents() instanceof TranslatableContents t) {
-				String key = t.getKey();
-				if (key.startsWith("commands.teleport.success") || key.equals("chat.type.admin"))
-					return false;
+			if (shouldHide(message)) {
+				LOGGER.info("[hidden] {}", message.getString());
+				return false;
 			}
 			return true;
 		});
 
-		m_saveState = keyboard.y();
-		m_reload = keyboard.p();
+		m_saveState = keyboard.saveState();
+		m_reload = keyboard.reloadState();
 
 		ScreenEvents.AFTER_INIT.register((client, screen, width, height) -> {
 			if (!(screen instanceof InventoryScreen)) return;
@@ -66,7 +72,25 @@ public class RecordingmodClient implements ClientModInitializer {
 			});
 		});
 
+		//Handles both presses
+
+		ClientTickEvents.START_CLIENT_TICK.register(client -> {
+			if (shouldRefreshClient && client.level != null && !client.level.tickRateManager().isFrozen()) {
+				AnimatedTextureState.requestRestore();
+				shouldRefreshClient = false;
+				readyToResume = true;
+				client.getTextureManager().tick();
+
+			}
+		});
+
 		ClientTickEvents.END_CLIENT_TICK.register(client -> {
+
+			if (readyToResume && client.level != null) {
+				resume(client);
+				readyToResume = false;
+			}
+
 			boolean savePressed = m_saveState.consumeClick();
 			if (savePressed || saveQueued) {
 				saveQueued = false;
@@ -77,7 +101,9 @@ public class RecordingmodClient implements ClientModInitializer {
 				if (!shouldUnfreeze) {
 					loadClientState(client);
 				} else {
-					resume(client);
+					shouldRefreshClient = true;
+					client.player.connection.sendCommand("tick unfreeze");
+				//	resume(client);
 				}
 			}
 		});
@@ -118,8 +144,12 @@ public class RecordingmodClient implements ClientModInitializer {
 			player.connection.sendCommand(tpCommand.substring(1));
 		}
 
+		
+		client.particleEngine.clearParticles();
 		AnimatedTextureState.requestRestore();
-		ParticleSnapshot.restore(client.particleEngine, clientLevel);
+
+		client.getTextureManager().tick();
+
 		shouldUnfreeze = true;
 	}
 
@@ -128,9 +158,35 @@ public class RecordingmodClient implements ClientModInitializer {
 		if (client.player == null) return;
 
 		((GuiState) client.gui).load(m_GuiSnapshot);
+		
 		GlintStatus.load(glintTime);
 		SubtitleRequests.load = true;
-		client.player.connection.sendCommand("tick unfreeze");
+
+		client.particleEngine.clearParticles();
+		ParticleSnapshot.restore(client.particleEngine, client.level);
+
+	//	client.player.connection.sendCommand("tick unfreeze");
 		shouldUnfreeze = false;
 	}
+
+	private static boolean shouldHide(Component message) {
+    if (message.getString().startsWith("Snapshot '")) return true;
+
+    if (message.getContents() instanceof TranslatableContents t) {
+        String key = t.getKey();
+
+        if (key.startsWith("commands.teleport.success")
+                || key.startsWith("commands.save.")
+                || key.startsWith("commands.tick.")
+                || key.equals("chat.type.admin"))
+            return true;
+
+        if (key.equals("multiplayer.player.joined") && t.getArgs().length > 0) {
+            Object arg = t.getArgs()[0];
+            String who = arg instanceof Component c ? c.getString() : String.valueOf(arg);
+            return who.equals(Minecraft.getInstance().getUser().getName());
+        }
+    }
+    return false;
+}
 }

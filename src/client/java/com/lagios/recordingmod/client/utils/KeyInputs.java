@@ -30,6 +30,9 @@ public class KeyInputs {
         );
     }
 
+    public KeyMapping saveState() { return reg("save_state", InputConstants.KEY_Y); }
+    public KeyMapping reloadState() { return reg("reload_state", InputConstants.KEY_P); }
+
     // letters
     public KeyMapping a() { return reg("a", InputConstants.KEY_A); }
     public KeyMapping b() { return reg("b", InputConstants.KEY_B); }

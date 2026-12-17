@@ -5,6 +5,7 @@ import java.util.Queue;
 
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.gen.Accessor;
+import org.spongepowered.asm.mixin.gen.Invoker;
 
 import net.minecraft.client.particle.Particle;
 import net.minecraft.client.particle.ParticleEngine;
@@ -18,4 +19,7 @@ public interface ParticleEngineAccessor {
 
     @Accessor("particlesToAdd")
     Queue<Particle> recordingMod$getParticlesToAdd();
+
+    @Invoker("createParticleGroup")
+    ParticleGroup<Particle> recordingMod$createParticleGroup(ParticleRenderType type);
 }

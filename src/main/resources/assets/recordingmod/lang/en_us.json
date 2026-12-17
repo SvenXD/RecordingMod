@@ -1,5 +1,5 @@
 {
   "key.categories.recordingmod.main": "Recording Mod",
-  "key.recordingmod.record": "Start Recording",
-  "key.recordingmod.stop": "Stop Recording"
+  "key.recordingmod.save_state": "Save State",
+  "key.recordingmod.reload_state": "Reload / Resume"
 }
