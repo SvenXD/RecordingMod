@@ -1,9 +1,9 @@
-package com.lagios.recordingmod.client.mixin;
+package com.lagios.recordingmod.client.mixin.glint;
 
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 
-import com.lagios.recordingmod.client.utils.GlintStatus;
+import com.lagios.recordingmod.client.utils.glint.GlintStatus;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 

@@ -1,11 +1,11 @@
-package com.lagios.recordingmod.client.utils;
+package com.lagios.recordingmod.client.utils.particle;
 
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Queue;
 
-import com.lagios.recordingmod.client.mixin.ParticleEngineAccessor;
-import com.lagios.recordingmod.client.mixin.ParticleGroupAccessor;
+import com.lagios.recordingmod.client.mixin.particle.ParticleEngineAccessor;
+import com.lagios.recordingmod.client.mixin.particle.ParticleGroupAccessor;
 
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.particle.Particle;

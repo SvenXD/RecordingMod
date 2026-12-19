@@ -1,4 +1,4 @@
-package com.lagios.recordingmod.client.utils;
+package com.lagios.recordingmod.client.utils.gui;
 
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.ItemStack;

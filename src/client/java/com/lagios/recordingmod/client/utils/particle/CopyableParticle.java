@@ -1,4 +1,4 @@
-package com.lagios.recordingmod.client.utils;
+package com.lagios.recordingmod.client.utils.particle;
 
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.particle.Particle;

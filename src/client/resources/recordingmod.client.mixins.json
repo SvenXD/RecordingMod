@@ -3,13 +3,13 @@
 	"package": "com.lagios.recordingmod.client.mixin",
 	"compatibilityLevel": "JAVA_21",
 	"client": [
-		"GuiMixin",
-		"GlintMixin",
-		"AnimatedTextureMixin",
-		"ParticleMixin",
-		"ParticleEngineAccessor",
-		"ParticleGroupAccessor",
-		"SubtitleOverlayMixin"
+		"gui.GuiMixin",
+		"glint.GlintMixin",
+		"animatedtexture.AnimatedTextureMixin",
+		"particle.ParticleMixin",
+		"particle.ParticleEngineAccessor",
+		"particle.ParticleGroupAccessor",
+		"subtitle.SubtitleOverlayMixin"
 	],
 	"injectors": {
 		"defaultRequire": 1

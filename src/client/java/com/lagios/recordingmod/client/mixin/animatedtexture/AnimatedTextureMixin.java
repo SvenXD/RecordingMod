@@ -1,4 +1,4 @@
-package com.lagios.recordingmod.client.mixin;
+package com.lagios.recordingmod.client.mixin.animatedtexture;
 
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
@@ -6,7 +6,7 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
-import com.lagios.recordingmod.client.utils.AnimatedTextureState;
+import com.lagios.recordingmod.client.utils.animatedtexture.AnimatedTextureState;
 
 import net.minecraft.client.renderer.texture.SpriteContents;
 

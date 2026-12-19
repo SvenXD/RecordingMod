@@ -1,4 +1,4 @@
-package com.lagios.recordingmod.client.utils;
+package com.lagios.recordingmod.client.utils.animatedtexture;
 
 import java.util.IdentityHashMap;
 import java.util.Map;

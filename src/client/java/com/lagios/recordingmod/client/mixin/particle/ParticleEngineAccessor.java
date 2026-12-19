@@ -1,4 +1,4 @@
-package com.lagios.recordingmod.client.mixin;
+package com.lagios.recordingmod.client.mixin.particle;
 
 import java.util.Map;
 import java.util.Queue;

@@ -1,4 +1,4 @@
-package com.lagios.recordingmod.client.mixin;
+package com.lagios.recordingmod.client.mixin.subtitle;
 
 import java.util.List;
 
@@ -10,8 +10,8 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
-import com.lagios.recordingmod.client.utils.SubtitleRequests;
-import com.lagios.recordingmod.client.utils.SubtitleState;
+import com.lagios.recordingmod.client.utils.subtitle.SubtitleRequests;
+import com.lagios.recordingmod.client.utils.subtitle.SubtitleState;
 
 
 import net.minecraft.client.gui.GuiGraphics;

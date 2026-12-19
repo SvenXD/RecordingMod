@@ -4,13 +4,13 @@ import org.lwjgl.glfw.GLFW;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
-import com.lagios.recordingmod.client.utils.AnimatedTextureState;
-import com.lagios.recordingmod.client.utils.GlintStatus;
-import com.lagios.recordingmod.client.utils.GuiSnapshot;
-import com.lagios.recordingmod.client.utils.GuiState;
-import com.lagios.recordingmod.client.utils.KeyInputs;
-import com.lagios.recordingmod.client.utils.ParticleSnapshot;
-import com.lagios.recordingmod.client.utils.SubtitleRequests;
+import com.lagios.recordingmod.client.utils.animatedtexture.AnimatedTextureState;
+import com.lagios.recordingmod.client.utils.glint.GlintStatus;
+import com.lagios.recordingmod.client.utils.gui.GuiSnapshot;
+import com.lagios.recordingmod.client.utils.gui.GuiState;
+import com.lagios.recordingmod.client.utils.input.KeyInputs;
+import com.lagios.recordingmod.client.utils.particle.ParticleSnapshot;
+import com.lagios.recordingmod.client.utils.subtitle.SubtitleRequests;
 
 import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
@@ -20,6 +20,7 @@ import net.fabricmc.fabric.api.client.screen.v1.ScreenKeyboardEvents;
 import net.minecraft.client.KeyMapping;
 import net.minecraft.client.KeyMapping.Category;
 import net.minecraft.client.Minecraft;
+import net.minecraft.client.gui.components.ChatComponent;
 import net.minecraft.client.gui.screens.inventory.InventoryScreen;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.contents.TranslatableContents;
@@ -42,6 +43,8 @@ public class RecordingmodClient implements ClientModInitializer {
 	
 	private boolean shouldRefreshClient = false;
 	private boolean readyToResume = false;
+
+	private ChatComponent.State m_ChatState;
 
 	@Override
 	public void onInitializeClient() {
@@ -116,7 +119,7 @@ public class RecordingmodClient implements ClientModInitializer {
 
 		String dim = player.level().dimension().identifier().toString();
 		String tpCommand = String.format(java.util.Locale.ROOT,
-			"/execute in %s run tp @s %.3f %.3f %.3f %.2f %.2f",
+			"/execute in %s run tp @s %.6f %.6f %.6f %.4f %.4f",
 			dim,
 			player.getX(), player.getY(), player.getZ(),
 			player.getYRot(), player.getXRot()
@@ -126,6 +129,8 @@ public class RecordingmodClient implements ClientModInitializer {
 
 		GLFW.glfwSetClipboardString(client.getWindow().handle(), tpCommand);
 		m_GuiSnapshot = ((GuiState) client.gui).save();
+		m_ChatState = client.gui.getChat().storeState();
+
 		glintTime = GlintStatus.now();
 
 		AnimatedTextureState.save();
@@ -158,7 +163,12 @@ public class RecordingmodClient implements ClientModInitializer {
 		if (client.player == null) return;
 
 		((GuiState) client.gui).load(m_GuiSnapshot);
-		
+
+			if (m_ChatState != null) {
+			client.gui.getChat().restoreState(m_ChatState);
+			client.gui.getChat().resetChatScroll();
+		}
+
 		GlintStatus.load(glintTime);
 		SubtitleRequests.load = true;
 

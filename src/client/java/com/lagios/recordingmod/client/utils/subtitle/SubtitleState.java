@@ -1,4 +1,4 @@
-package com.lagios.recordingmod.client.utils;
+package com.lagios.recordingmod.client.utils.subtitle;
 
 import java.util.List;
 

@@ -1,4 +1,4 @@
-package com.lagios.recordingmod.client.utils;
+package com.lagios.recordingmod.client.utils.gui;
 
 public interface GuiState {
     GuiSnapshot save();

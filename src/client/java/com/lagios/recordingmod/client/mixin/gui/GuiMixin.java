@@ -1,4 +1,4 @@
-package com.lagios.recordingmod.client.mixin;
+package com.lagios.recordingmod.client.mixin.gui;
 
 import net.minecraft.client.gui.Gui;
 import net.minecraft.network.chat.Component;
@@ -10,9 +10,9 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
-import com.lagios.recordingmod.client.utils.GuiSnapshot;
-import com.lagios.recordingmod.client.utils.GuiState;
-import com.lagios.recordingmod.client.utils.TickStatus;
+import com.lagios.recordingmod.client.utils.gui.GuiSnapshot;
+import com.lagios.recordingmod.client.utils.gui.GuiState;
+import com.lagios.recordingmod.client.utils.gui.TickStatus;
 
 
 @Mixin(Gui.class)
